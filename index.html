@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小遊戲角落 ✦ 來玩一下吧</title>
+  <meta name="description" content="簡約大地色系小遊戲網站，包含食物轉盤與情緒反應計數器，和朋友一起玩吧！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Hero Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌿</span>
+        <span class="logo-text">小遊戲角落</span>
+      </div>
+      <p class="tagline">和朋友一起玩玩吧 ✦</p>
+    </div>
+    <div class="header-deco"></div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ========== FOOD WHEEL SECTION ========== -->
+    <section class="section wheel-section" id="food-wheel-section">
+      <div class="section-label">遊戲 01</div>
+      <h2 class="section-title">今天吃什麼？</h2>
+      <p class="section-desc">選好了嗎？還是讓命運決定吧 ✨</p>
+
+      <div class="wheel-wrapper">
+        <!-- Canvas Wheel -->
+        <div class="wheel-container" id="wheel-container">
+          <canvas id="wheelCanvas" width="380" height="380"></canvas>
+          <div class="wheel-pointer" id="wheel-pointer">▼</div>
+          <button class="spin-btn" id="spinBtn">
+            <span class="spin-btn-text">轉！</span>
+            <span class="spin-btn-sub">告訴我該吃什麼</span>
+          </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="wheel-controls">
+          <h3 class="controls-title">🍴 自訂選項</h3>
+          <div class="food-tags" id="foodTags"></div>
+          <div class="add-food-row">
+            <input
+              type="text"
+              id="foodInput"
+              class="food-input"
+              placeholder="新增食物..."
+              maxlength="10"
+            />
+            <button class="add-btn" id="addFoodBtn">＋ 加入</button>
+          </div>
+          <button class="reset-btn" id="resetFoodsBtn">恢復預設</button>
+        </div>
+      </div>
+
+      <!-- Result Banner -->
+      <div class="result-banner" id="resultBanner" aria-live="polite">
+        <div class="result-inner" id="resultInner">
+          <span class="result-emoji" id="resultEmoji">🎉</span>
+          <span class="result-text" id="resultText">等待結果...</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider">
+      <span>✦</span><span>✦</span><span>✦</span>
+    </div>
+
+    <!-- ========== EMOTION COUNTER SECTION ========== -->
+    <section class="section emotion-section" id="emotion-section">
+      <div class="section-label">遊戲 02</div>
+      <h2 class="section-title">你覺得我怎麼樣？</h2>
+      <p class="section-desc">按下你現在的感受，我都記著呢 🌸</p>
+
+      <div class="emotion-grid">
+
+        <div class="emotion-card" id="card-like" data-emotion="like">
+          <div class="emotion-blob"></div>
+          <div class="emotion-icon">🥰</div>
+          <div class="emotion-label">喜歡</div>
+          <div class="emotion-count-wrap">
+            <span class="emotion-count" id="count-like">0</span>
+            <span class="emotion-unit">次</span>
+          </div>
+          <button class="emotion-btn" id="btn-like" aria-label="我喜歡你">
+            點我！
+          </button>
+          <div class="emotion-bar-wrap">
+            <div class="emotion-bar" id="bar-like"></div>
+          </div>
+        </div>
+
+        <div class="emotion-card" id="card-angry" data-emotion="angry">
+          <div class="emotion-blob"></div>
+          <div class="emotion-icon">😤</div>
+          <div class="emotion-label">憤怒</div>
+          <div class="emotion-count-wrap">
+            <span class="emotion-count" id="count-angry">0</span>
+            <span class="emotion-unit">次</span>
+          </div>
+          <button class="emotion-btn" id="btn-angry" aria-label="我很生氣">
+            點我！
+          </button>
+          <div class="emotion-bar-wrap">
+            <div class="emotion-bar" id="bar-angry"></div>
+          </div>
+        </div>
+
+        <div class="emotion-card" id="card-cute" data-emotion="cute">
+          <div class="emotion-blob"></div>
+          <div class="emotion-icon">🐣</div>
+          <div class="emotion-label">覺得可愛</div>
+          <div class="emotion-count-wrap">
+            <span class="emotion-count" id="count-cute">0</span>
+            <span class="emotion-unit">次</span>
+          </div>
+          <button class="emotion-btn" id="btn-cute" aria-label="覺得很可愛">
+            點我！
+          </button>
+          <div class="emotion-bar-wrap">
+            <div class="emotion-bar" id="bar-cute"></div>
+          </div>
+        </div>
+
+        <div class="emotion-card" id="card-hurt" data-emotion="hurt">
+          <div class="emotion-blob"></div>
+          <div class="emotion-icon">🥺</div>
+          <div class="emotion-label">受傷</div>
+          <div class="emotion-count-wrap">
+            <span class="emotion-count" id="count-hurt">0</span>
+            <span class="emotion-unit">次</span>
+          </div>
+          <button class="emotion-btn" id="btn-hurt" aria-label="我受傷了">
+            點我！
+          </button>
+          <div class="emotion-bar-wrap">
+            <div class="emotion-bar" id="bar-hurt"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Emotion Summary -->
+      <div class="emotion-summary" id="emotionSummary">
+        <div class="summary-inner">
+          <span class="summary-icon">📊</span>
+          <span class="summary-text" id="summaryText">還沒有紀錄，快去按按看吧！</span>
+        </div>
+        <button class="clear-btn" id="clearEmotionsBtn">清除紀錄</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with 🌿 &amp; ☕ · 小遊戲角落</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
